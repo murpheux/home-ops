@@ -11,6 +11,8 @@ spec:
         { kind: HelmRepository, name: fission-charts, namespace: flux-system }
   values:
     routerServiceType: LoadBalancer
+    additionalFissionNamespaces:
+      - serverless
     # persistence:
     #   storageClass: <yours>      # see note below
   postRenderers:
