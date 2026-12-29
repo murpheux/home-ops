@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: napp
+  namespace: napp
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: napp }
+  template:
+    metadata:
+      labels: { app: napp }
+    spec:
+      # Uncomment if the registry is private (see secret template)
+      # imagePullSecrets:
+      #   - name: registry-cred
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: napp
+          image: napp # real name/tag set in kustomization.yaml
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef: { name: napp-config }
+            # - secretRef: { name: napp-secrets }    # uncomment once secret.sops.yaml exists
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

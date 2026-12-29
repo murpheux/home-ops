@@ -1,0 +1,26 @@
+# Writes new image tags (found by ImagePolicies) into files under kubernetes/apps,
+# commits and pushes them. Flux then deploys the commit.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        name: fluxcdbot
+        email: fluxcdbot@users.noreply.github.com
+      messageTemplate: "chore(images): update app image tags"
+    push:
+      branch: main
+  update:
+    path: ./kubernetes/apps
+    strategy: Setters

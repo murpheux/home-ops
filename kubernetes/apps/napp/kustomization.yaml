@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - image-automation.yaml
+# To release a new version, change ONLY newTag below, then:
+#   ./scripts/apply.sh apps/myapp
+images:
+  - name: napp
+    newName: murpheux/napp # TODO: e.g. docker.io/<user>/myapp or 10.10.2.x:5000/myapp
+    newTag: "1.0.0-20261229-120933"
+configMapGenerator:
+  - name: napp-config
+    namespace: napp
+    literals:
+      - PORT=3000
+      - LOG_LEVEL=info
+      # add non-secret settings here; secrets go in secret.sops.yaml

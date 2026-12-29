@@ -1,0 +1,6 @@
+# Only for a PRIVATE registry. Generate the real file with:
+#   kubectl create secret docker-registry registry-cred -n napp \
+#     --docker-server=REGISTRY --docker-username=USER --docker-password=TOKEN \
+#     --dry-run=client -o yaml > registry-cred.sops.yaml
+#   sops --encrypt --encrypted-regex '^(data|stringData)$' --in-place registry-cred.sops.yaml
+# Then uncomment imagePullSecrets in deployment.yaml.

@@ -1,0 +1,25 @@
+# Watches Docker Hub for new murpheux/napp tags and picks the newest one.
+# Tags look like 1.0.0-20261229-120933 (made by release.sh); newest = latest timestamp.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: napp
+  namespace: flux-system
+spec:
+  image: docker.io/murpheux/napp
+  interval: 1m
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: napp
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: napp
+  filterTags:
+    pattern: '^\d+\.\d+\.\d+-(?P<ts>\d{8}-\d{6})$'
+    extract: '$ts'
+  policy:
+    alphabetical:
+      order: asc
