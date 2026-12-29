@@ -10,7 +10,7 @@ resources:
 images:
   - name: napp
     newName: murpheux/napp # TODO: e.g. docker.io/<user>/myapp or 10.10.2.x:5000/myapp
-    newTag: "1.0.0-20261229-120933" # {"$imagepolicy": "flux-system:napp:tag"}
+    newTag: "1.0.0-20261229-142049" # {"$imagepolicy": "flux-system:napp:tag"}
 configMapGenerator:
   - name: napp-config
     namespace: napp
