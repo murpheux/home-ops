@@ -1,0 +1,23 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata: { name: fission, namespace: fission }
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: fission-all
+      version: 1.27.0
+      sourceRef:
+        { kind: HelmRepository, name: fission-charts, namespace: flux-system }
+  values:
+    routerServiceType: LoadBalancer
+    # persistence:
+    #   storageClass: <yours>      # see note below
+  postRenderers:
+    - kustomize:
+        patches:
+          - target: { kind: Service, name: router }
+            patch: |
+              - op: add
+                path: /metadata/labels/homenet.softcraft.io~1lb-pool
+                value: lan
