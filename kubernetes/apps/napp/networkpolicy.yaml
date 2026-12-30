@@ -1,0 +1,15 @@
+# Ingress: only the app port is reachable. Egress is left open (DNS, future DB/API calls).
+# Cilium enforces this. Selecting the pods makes everything not listed here denied for ingress;
+# kubelet health probes are always allowed.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: napp-ingress
+  namespace: napp
+spec:
+  podSelector:
+    matchLabels: { app: napp }
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - { port: 3000, protocol: TCP }

@@ -1,0 +1,17 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: fission
+  namespace: flux-system
+spec:
+  dependsOn:
+    - name: infra-configs   # -> infra-controllers (Fission CRDs) -> infra-sources (HelmRepository)
+  interval: 10m
+  retryInterval: 1m
+  timeout: 10m
+  path: ./kubernetes/apps/fission
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

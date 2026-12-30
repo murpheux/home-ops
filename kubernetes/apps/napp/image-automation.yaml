@@ -7,7 +7,13 @@ metadata:
   namespace: flux-system
 spec:
   image: docker.io/murpheux/napp
-  interval: 1m
+  # 5m keeps anonymous Docker Hub pulls well under the rate limit; `make release`
+  # forces an immediate scan with `flux reconcile image repository napp`.
+  interval: 5m
+  # Private repo or still rate-limited? Create the secret (see registry-auth.sops.yaml.template),
+  # then uncomment:
+  # secretRef:
+  #   name: dockerhub-auth
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy

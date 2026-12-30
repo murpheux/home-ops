@@ -5,11 +5,14 @@ resources:
   - deployment.yaml
   - service.yaml
   - image-automation.yaml
-# To release a new version, change ONLY newTag below, then:
-#   ./scripts/apply.sh apps/myapp
+  - pdb.yaml
+  - networkpolicy.yaml
+  # - secret.sops.yaml          # uncomment once created+encrypted (see secret.sops.yaml.template)
+# newTag is rewritten by Flux image automation after `make release` (napp-project).
+# Don't hand-edit it, and keep the {"$imagepolicy"} marker comment exactly as is.
 images:
   - name: napp
-    newName: murpheux/napp # TODO: e.g. docker.io/<user>/myapp or 10.10.2.x:5000/myapp
+    newName: murpheux/napp
     newTag: "1.0.0-20261229-150022" # {"$imagepolicy": "flux-system:napp:tag"}
 configMapGenerator:
   - name: napp-config

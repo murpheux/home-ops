@@ -1,7 +1,8 @@
 # Adopts the EXISTING Cilium release (same name + namespace = Flux takes over,
 # no reinstall).
 # !! Before enabling: replace `version` and `values` with the output of
-#    scripts/03-adopt-helm-releases.sh (_adopt/kube-system/cilium/helmrelease.yaml).
+#    `helm list -n kube-system` (chart version) and
+#    `helm get values cilium -n kube-system -o yaml` (values).
 #    The values below are the common Talos defaults and are only a reference.
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease

@@ -14,6 +14,14 @@ spec:
       # Uncomment if the registry is private (see secret template)
       # imagePullSecrets:
       #   - name: registry-cred
+      automountServiceAccountToken: false   # the app never calls the Kubernetes API
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: napp }
+      terminationGracePeriodSeconds: 30
       securityContext:
         seccompProfile:
           type: RuntimeDefault
@@ -26,6 +34,10 @@ spec:
           envFrom:
             - configMapRef: { name: napp-config }
             # - secretRef: { name: napp-secrets }    # uncomment once secret.sops.yaml exists
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 30
           readinessProbe:
             httpGet: { path: /healthz, port: http }
             periodSeconds: 5

@@ -1,0 +1,8 @@
+# Docker Hub credentials for the Flux ImageRepository (raises the pull rate limit / reads private repos).
+# Must live in the flux-system namespace. Create + encrypt (use a Docker Hub *read-only access token*):
+#   kubectl create secret docker-registry dockerhub-auth -n flux-system \
+#     --docker-server=https://index.docker.io/v1/ --docker-username=USER --docker-password=TOKEN \
+#     --dry-run=client -o yaml > dockerhub-auth.sops.yaml
+#   sops --encrypt --in-place dockerhub-auth.sops.yaml
+# Then: add it to resources: in kustomization.yaml and uncomment `secretRef` in image-automation.yaml.
+# (If the cluster also pulls the image from a private repo, reuse the same credentials in registry-cred.)

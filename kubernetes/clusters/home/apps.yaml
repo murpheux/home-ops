@@ -10,7 +10,9 @@ spec:
   retryInterval: 1m
   timeout: 10m
   path: ./kubernetes/apps
-  prune: true
+  # STAGE 1 of retiring 'apps' (napp + fission now have their own Kustomizations).
+  # prune must be false BEFORE this file is deleted, or Flux would delete their resources.
+  prune: false
   sourceRef:
     kind: GitRepository
     name: flux-system

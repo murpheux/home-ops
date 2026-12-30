@@ -3,6 +3,15 @@ kind: HelmRelease
 metadata: { name: fission, namespace: fission }
 spec:
   interval: 1h
+  timeout: 10m
+  # CRDs are owned by the fission-crds Kustomization (infrastructure/controllers, prune: false);
+  # keep Helm out of the crds/ directory so the two never fight over them.
+  install:
+    crds: Skip
+    remediation: { retries: 3 }
+  upgrade:
+    crds: Skip
+    remediation: { retries: 3, remediateLastFailure: true }
   chart:
     spec:
       chart: fission-all

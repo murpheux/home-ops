@@ -1,0 +1,17 @@
+# Cilium LB-IPAM pool for the home LAN. Services opt in with the label
+# homenet.softcraft.io/lb-pool: lan  (napp pins 10.10.2.201 via lbipam.cilium.io/ips).
+# !! VERIFY against the live cluster BEFORE pushing, so Flux adopts rather than duplicates:
+#      kubectl get ciliumloadbalancerippools -o yaml
+#    Match its metadata.name and blocks exactly. The range below is an ASSUMPTION
+#    (inside the static range 10.10.2.199+ that DHCP excludes).
+apiVersion: cilium.io/v2alpha1
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: lan
+spec:
+  blocks:
+    - start: 10.10.2.200
+      stop: 10.10.2.220
+  serviceSelector:
+    matchLabels:
+      homenet.softcraft.io/lb-pool: lan
