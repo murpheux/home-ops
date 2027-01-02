@@ -18,6 +18,7 @@ while IFS= read -r f; do
   case "$f" in
     talos/_running/*|talos/clusterconfig/*|*.agekey|*keys.txt|*talosconfig|*kubeconfig)
       echo "  MUST NOT BE IN GIT:  $f"; fail=1; continue ;;
+    .sops.yaml) continue ;;
     *.sops.yaml|*.sops.yml)
       grep -q '^sops:' "$f" || { echo "  NOT ENCRYPTED:       $f   (run: sops --encrypt --in-place $f)"; fail=1; }
       continue ;;
